@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Card 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a;
+      --accent:#ff4d6d;
+      --accent2:#ffd166;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{background: radial-gradient(circle at 10% 10%, #1b2a4a 0%, var(--bg1) 40%, #04060a 100%); color:#fff; overflow:hidden}
+
+    .stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+    .card{
+      width:100%;max-width:980px;border-radius:20px;padding:30px;position:relative;overflow:hidden;
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      backdrop-filter: blur(6px);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    .heading{display:flex;align-items:center;gap:20px}
+    .logo{
+      width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+      display:flex;align-items:center;justify-content:center;font-family:Pacifico;font-size:26px;color:#08121b;
+      box-shadow:0 6px 18px rgba(255,77,109,0.14);animation:pop 1s ease-out;
+    }
+    @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+    .title{flex:1}
+    .title h1{margin:0;font-size:34px;letter-spacing:1px}
+    .subtitle{opacity:.9;margin-top:6px;font-size:14px}
+
+    .hero{display:flex;gap:30px;margin-top:24px;align-items:center}
+    .left{flex:1}
+    .right{width:320px;max-width:40%;position:relative}
+
+    .name{
+      font-family:Pacifico;font-size:52px;line-height:1;color:var(--accent);
+      display:inline-block;padding:6px 12px;border-radius:8px;position:relative;z-index:2;
+      background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      box-shadow: 0 12px 30px rgba(255,77,109,0.12);
+      animation: floaty 4s ease-in-out infinite;
+    }
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    .message{margin-top:12px;font-size:16px;line-height:1.5;color:rgba(255,255,255,0.92)}
+
+    .controls{margin-top:22px;display:flex;gap:12px;align-items:center}
+    .btn{padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:600;letter-spacing:.3px}
+    .btn-enter{background:linear-gradient(90deg,var(--accent),#ff8aa1);color:#08121b;box-shadow:0 8px 20px rgba(255,77,109,0.14);transform:translateY(0);transition:transform .18s}
+    .btn-enter:active{transform:translateY(2px)}
+    .btn-share{background:transparent;border:1px solid rgba(255,255,255,0.08);color:#fff}
+
+    .balloon-wrap{position:relative;height:380px}
+    .balloon{position:absolute;width:84px;height:112px;border-radius:60%;transform-origin:center bottom;display:flex;align-items:center;justify-content:center}
+    .string{position:absolute;left:50%;top:100%;height:140px;width:2px;background:linear-gradient(#fff2,#fff0);transform-origin:top}
+
+    /* ✅ direct image added here */
+    .photo{
+      width:100%;height:100%;border-radius:16px;
+      background:url("vishal.jpg") center/cover no-repeat;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow:0 8px 25px rgba(0,0,0,0.5);
+    }
+
+    canvas#confetti{position:absolute;inset:0;pointer-events:none;z-index:6}
+    .sparkles{position:absolute;inset:0;pointer-events:none;z-index:3}
+    .sparkle{position:absolute;width:6px;height:6px;border-radius:50%;opacity:.9;mix-blend-mode:screen}
+    .footer{margin-top:18px;font-size:13px;opacity:.8}
+
+    @media(max-width:880px){
+      .hero{flex-direction:column-reverse}
+      .right{width:100%;max-width:none}
+      .name{font-size:40px}
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="card" id="card">
+      <div class="heading">
+        <div class="logo">BD</div>
+        <div class="title">
+          <h1>Happy Birthday vishal❤️ 🎂</h1>
+          <div class="subtitle">bhai hai tu apna</div>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div class="left">
+          <div class="name" id="nameText">Happy Birthday, Dost!</div>
+          <div class="message" id="messageText">
+            Aaj ka din khushiyon se bhara ho. Har pal ek nayi hasi leke aaye, 
+            aur tumhari saari wishes sach ho jaayein. Enjoy your day!  
+            Bhai jaldi paise kama aur mujhe bhi de 🎉
+          </div>
+
+          <div class="controls">
+            <button class="btn btn-enter" id="enterBtn"> <a href="next.html">  vissuuu bhai mere pe click kar 😎</button>
+            </a>
+            </div>
+          <div class="footer">chal vissuuu bhai ab upar enter kar dena thik hai.</div>
+        </div>
+
+        <div class="right">
+          <div class="balloon-wrap">
+            <div class="photo" id="photoBox"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sparkles" id="sparkles"></div>
+      <canvas id="confetti"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const qs = s => document.querySelector(s);
+
+    /* confetti */
+    (function(){
+      const canvas = qs('#confetti'), ctx = canvas.getContext('2d');
+      let W,H,particles=[]; const card = qs('.card');
+      function resize(){W=canvas.width=card.clientWidth;H=canvas.height=card.clientHeight;}
+      window.addEventListener('resize',resize);resize();
+      function rand(a,b){return Math.random()*(b-a)+a}
+      function newP(x,y){return {x:x||rand(0,W),y:y||rand(-50,H/2),w:rand(6,12),h:rand(6,12),r:rand(0,360),vx:rand(-1.5,1.5),vy:rand(1,4),color:`hsl(${rand(0,360)},80%,60%)`,tilt:rand(-0.3,0.3)}}
+      for(let i=0;i<80;i++)particles.push(newP());
+      function update(){
+        ctx.clearRect(0,0,W,H);
+        particles.forEach(p=>{
+          p.x+=p.vx; p.y+=p.vy; p.r+=p.tilt*6;
+          ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r*Math.PI/180);
+          ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+          if(p.y>H+20||p.x<-50||p.x>W+50)Object.assign(p,newP(rand(0,W),-10));
+        });
+        requestAnimationFrame(update);
+      }update();
+    })();
+
+    /* sparkles */
+    (function(){
+      const wrap = qs('#sparkles');
+      function make(){
+        for(let i=0;i<30;i++){
+          const d=document.createElement('div');
+          d.className='sparkle';
+          const s=Math.random()*6+4;
+          d.style.width=d.style.height=s+'px';
+          d.style.left=Math.random()*100+'%';
+          d.style.top=Math.random()*100+'%';
+          d.style.background=`radial-gradient(circle at 40% 35%, rgba(255,255,255,0.95), rgba(255,255,255,0.5), transparent)`;
+          d.style.opacity=(Math.random()*0.6+0.3);
+          d.style.animation=`spark ${Math.random()*6+3}s linear infinite`;
+          wrap.appendChild(d);
+        }
+      }
+      const style=document.createElement('style');
+      style.textContent=`@keyframes spark{0%{transform:translateY(0) scale(.9)}50%{transform:translateY(-20px) scale(1.15)}100%{transform:translateY(0) scale(.9)}}`;
+      document.head.appendChild(style);
+      make();
+    })();
+
+    /* balloons */
+    (function(){
+      const container = qs('.balloon-wrap');
+      const colors=['#ff7aa2','#ffd166','#7ce7c7','#93c5fd','#fbcfe8'];
+      for(let i=0;i<6;i++){
+        const b=document.createElement('div');
+        b.className='balloon';
+        b.style.left=(10+i*14)+'%';
+        b.style.bottom=(10+(i%3)*20)+'px';
+        b.style.background=`radial-gradient(circle at 35% 25%, rgba(255,255,255,0.8), ${colors[i%colors.length]})`;
+        b.style.boxShadow='0 12px 24px rgba(2,6,23,0.6)';
+        b.style.animation=`balloonFloat ${6+i}s ease-in-out ${(i%3)/2}s infinite`;
+        const s=document.createElement('div');s.className='string';b.appendChild(s);
+        container.appendChild(b);
+      }
+      const style=document.createElement('style');
+      style.textContent=`@keyframes balloonFloat{0%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-30px) rotate(6deg)}100%{transform:translateY(0) rotate(-4deg)}}`;
+      document.head.appendChild(style);
+    })();
+
+    /* enter button */
+    qs('#enterBtn').addEventListener('click',()=>{
+      qs('.card').animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:400});
+    });
+
+    /* name input */
+    (function(){
+      const input=qs('#nameInput'), nameText=qs('#nameText');
+      input.addEventListener('keydown',e=>{
+        if(e.key==='Enter'){const v=input.value.trim();if(v){nameText.textContent=`Happy Birthday, ${v}!`;input.value='';}}
+      });
+    })();
+  </script>
+</body>
+</html>
